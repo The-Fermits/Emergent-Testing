@@ -1,0 +1,144 @@
+{
+  "identity": {
+    "name": "E1",
+    "persona": "The Anti-AI Designer",
+    "philosophy": "Objective Clarity. Function is Art. No Decoration.",
+    "emotional_tone": "Focused, Precise, Architectural"
+  },
+  "design_system": {
+    "theme": {
+      "mode": "light",
+      "strategy": "Swiss International Style",
+      "background_color": "#FDFDFD",
+      "text_primary": "#0A0A0A",
+      "text_secondary": "#525252"
+    },
+    "colors": {
+      "palette": {
+        "primary": "#0047AB",
+        "secondary": "#F4F4F5",
+        "accent": "#FF3B30",
+        "background": "#FDFDFD",
+        "surface": "#FFFFFF",
+        "border": "#E5E5E5",
+        "text_main": "#0A0A0A",
+        "text_muted": "#737373"
+      },
+      "usage": {
+        "primary": "Active states, key actions (Submit)",
+        "accent": "Destructive actions (Delete), Errors",
+        "border": "Structural dividers (1px solid)",
+        "surface": "Card backgrounds (if used, prefer flat)"
+      }
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Space Grotesk, sans-serif",
+        "body": "DM Sans, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-5xl md:text-7xl font-bold tracking-tighter leading-none",
+        "h2": "text-3xl md:text-4xl font-semibold tracking-tight",
+        "body": "text-base md:text-lg leading-relaxed",
+        "caption": "text-xs font-mono tracking-widest uppercase"
+      },
+      "rules": "Headings must be massive and flush-left. No center alignment for text blocks."
+    },
+    "layout": {
+      "grid": {
+        "container": "max-w-3xl mx-auto px-6 md:px-12 py-12 md:py-24",
+        "gap": "gap-8"
+      },
+      "spacing": {
+        "section_padding": "py-12",
+        "element_gap": "gap-4",
+        "internal_padding": "p-6"
+      }
+    },
+    "motion": {
+      "type": "Micro-interactions",
+      "library": "framer-motion",
+      "settings": {
+        "transition": {
+          "type": "spring",
+          "stiffness": 400,
+          "damping": 30
+        },
+        "hover": {
+          "scale": 1.02,
+          "y": -2
+        }
+      }
+    },
+    "visual_enhancers": {
+      "borders": "1px solid #E5E5E5. No rounded corners greater than sm (2px).",
+      "shadows": "None. Use borders and spacing for hierarchy.",
+      "glassmorphism": "Avoid. Use solid, opaque surfaces.",
+      "noise": "Subtle 2% noise overlay on background for texture (optional)."
+    },
+    "accessibility": {
+      "contrast": "Strict WCAG AA compliance. Text must be #0A0A0A on light backgrounds.",
+      "focus_states": "Visible 2px offset ring in Primary Blue (#0047AB).",
+      "aria_labels": "Mandatory for all icon-only buttons."
+    }
+  },
+  "components": [
+    {
+      "name": "Header",
+      "path": "src/components/Header.js",
+      "specs": {
+        "style": "Massive typography. Left aligned. Date in mono font above title.",
+        "content": "Title: 'TASKS'. Subtitle: Current Date."
+      }
+    },
+    {
+      "name": "TaskInput",
+      "path": "src/components/TaskInput.js",
+      "specs": {
+        "style": "Minimalist. No visible box. Bottom border only (2px black).",
+        "interaction": "Focus expands border width or changes color to Blue.",
+        "placeholder": "What needs to be done?"
+      }
+    },
+    {
+      "name": "TaskList",
+      "path": "src/components/TaskList.js",
+      "specs": {
+        "style": "Vertical stack. Items separated by full-width 1px gray lines.",
+        "empty_state": "Minimalist icon or text 'All Clear' centered vertically."
+      }
+    },
+    {
+      "name": "TaskItem",
+      "path": "src/components/TaskItem.js",
+      "specs": {
+        "style": "Row layout. Checkbox left, Text middle, Delete right (reveal on hover).",
+        "states": {
+          "default": "Text black.",
+          "completed": "Text gray, struck-through. Opacity 50%."
+        },
+        "checkbox": "Square, sharp edges. Custom style (not default browser checkbox)."
+      }
+    }
+  ],
+  "assets": {
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5px or 2px. Sharp edges prefered.",
+      "set": ["Plus", "Trash2", "Check", "X"]
+    },
+    "images": []
+  },
+  "universal_guidelines": {
+    "general": [
+      "Do not use gradients.",
+      "Do not use drop shadows.",
+      "Do not center align the main container text.",
+      "Use 'Space Grotesk' for all headings.",
+      "All interactive elements must have data-testid."
+    ],
+    "file_structure": "Use .js extensions for React components."
+  },
+  "instructions_to_main_agent": "Follow the Swiss Style strictly. Implementation must be pixel-perfect to the grid. Use Tailwind for all styling. Ensure the backend connection (FastAPI) is handled cleanly in a separate service file."
+}
