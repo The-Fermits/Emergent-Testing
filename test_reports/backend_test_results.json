@@ -1,0 +1,271 @@
+[
+  {
+    "test_name": "Root Endpoint",
+    "method": "GET",
+    "url": "https://do-list-5.preview.emergentagent.com/api/",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "timestamp": "2026-02-20T14:02:13.458495",
+    "response_data": {
+      "message": "To-Do API"
+    }
+  },
+  {
+    "test_name": "Get Tasks (Empty)",
+    "method": "GET",
+    "url": "https://do-list-5.preview.emergentagent.com/api/tasks",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "timestamp": "2026-02-20T14:02:13.614103",
+    "response_data": [
+      {
+        "id": "abcdfada-522d-46be-a580-7a57b0943d92",
+        "text": "Review code changes",
+        "completed": true,
+        "created_at": "2026-02-20T14:00:22.621709Z"
+      },
+      {
+        "id": "d424315b-fd44-41e0-b1a4-6de35539428b",
+        "text": "Complete project documentation",
+        "completed": false,
+        "created_at": "2026-02-20T14:00:21.485072Z"
+      },
+      {
+        "id": "c0ab0bf0-4650-470c-9aa4-673aaee2298f",
+        "text": "Buy groceries",
+        "completed": false,
+        "created_at": "2026-02-20T13:58:28.085670Z"
+      }
+    ]
+  },
+  {
+    "test_name": "Create Task",
+    "method": "POST",
+    "url": "https://do-list-5.preview.emergentagent.com/api/tasks",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "timestamp": "2026-02-20T14:02:13.751978",
+    "response_data": {
+      "id": "c887a13f-b1a6-45f3-b464-3fd2a3652e32",
+      "text": "Test Task 1",
+      "completed": false,
+      "created_at": "2026-02-20T14:02:13.731979Z"
+    }
+  },
+  {
+    "test_name": "Create Task",
+    "method": "POST",
+    "url": "https://do-list-5.preview.emergentagent.com/api/tasks",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "timestamp": "2026-02-20T14:02:13.883206",
+    "response_data": {
+      "id": "24b2ca94-cc81-4e73-b8dd-ba2ee4f2c94f",
+      "text": "Test Task 2",
+      "completed": false,
+      "created_at": "2026-02-20T14:02:13.862395Z"
+    }
+  },
+  {
+    "test_name": "Get All Tasks",
+    "method": "GET",
+    "url": "https://do-list-5.preview.emergentagent.com/api/tasks",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "timestamp": "2026-02-20T14:02:14.020077",
+    "response_data": [
+      {
+        "id": "24b2ca94-cc81-4e73-b8dd-ba2ee4f2c94f",
+        "text": "Test Task 2",
+        "completed": false,
+        "created_at": "2026-02-20T14:02:13.862395Z"
+      },
+      {
+        "id": "c887a13f-b1a6-45f3-b464-3fd2a3652e32",
+        "text": "Test Task 1",
+        "completed": false,
+        "created_at": "2026-02-20T14:02:13.731979Z"
+      },
+      {
+        "id": "abcdfada-522d-46be-a580-7a57b0943d92",
+        "text": "Review code changes",
+        "completed": true,
+        "created_at": "2026-02-20T14:00:22.621709Z"
+      },
+      {
+        "id": "d424315b-fd44-41e0-b1a4-6de35539428b",
+        "text": "Complete project documentation",
+        "completed": false,
+        "created_at": "2026-02-20T14:00:21.485072Z"
+      },
+      {
+        "id": "c0ab0bf0-4650-470c-9aa4-673aaee2298f",
+        "text": "Buy groceries",
+        "completed": false,
+        "created_at": "2026-02-20T13:58:28.085670Z"
+      }
+    ]
+  },
+  {
+    "test_name": "Update Task (c887a13f-b1a6-45f3-b464-3fd2a3652e32)",
+    "method": "PUT",
+    "url": "https://do-list-5.preview.emergentagent.com/api/tasks/c887a13f-b1a6-45f3-b464-3fd2a3652e32",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "timestamp": "2026-02-20T14:02:14.180472",
+    "response_data": {
+      "id": "c887a13f-b1a6-45f3-b464-3fd2a3652e32",
+      "text": "Test Task 1",
+      "completed": true,
+      "created_at": "2026-02-20T14:02:13.731979Z"
+    }
+  },
+  {
+    "test_name": "Update Task (24b2ca94-cc81-4e73-b8dd-ba2ee4f2c94f)",
+    "method": "PUT",
+    "url": "https://do-list-5.preview.emergentagent.com/api/tasks/24b2ca94-cc81-4e73-b8dd-ba2ee4f2c94f",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "timestamp": "2026-02-20T14:02:14.417919",
+    "response_data": {
+      "id": "24b2ca94-cc81-4e73-b8dd-ba2ee4f2c94f",
+      "text": "Test Task 2",
+      "completed": true,
+      "created_at": "2026-02-20T14:02:13.862395Z"
+    }
+  },
+  {
+    "test_name": "Update Task (24b2ca94-cc81-4e73-b8dd-ba2ee4f2c94f)",
+    "method": "PUT",
+    "url": "https://do-list-5.preview.emergentagent.com/api/tasks/24b2ca94-cc81-4e73-b8dd-ba2ee4f2c94f",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "timestamp": "2026-02-20T14:02:14.532654",
+    "response_data": {
+      "id": "24b2ca94-cc81-4e73-b8dd-ba2ee4f2c94f",
+      "text": "Test Task 2",
+      "completed": false,
+      "created_at": "2026-02-20T14:02:13.862395Z"
+    }
+  },
+  {
+    "test_name": "Get All Tasks",
+    "method": "GET",
+    "url": "https://do-list-5.preview.emergentagent.com/api/tasks",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "timestamp": "2026-02-20T14:02:14.646162",
+    "response_data": [
+      {
+        "id": "24b2ca94-cc81-4e73-b8dd-ba2ee4f2c94f",
+        "text": "Test Task 2",
+        "completed": false,
+        "created_at": "2026-02-20T14:02:13.862395Z"
+      },
+      {
+        "id": "c887a13f-b1a6-45f3-b464-3fd2a3652e32",
+        "text": "Test Task 1",
+        "completed": true,
+        "created_at": "2026-02-20T14:02:13.731979Z"
+      },
+      {
+        "id": "abcdfada-522d-46be-a580-7a57b0943d92",
+        "text": "Review code changes",
+        "completed": true,
+        "created_at": "2026-02-20T14:00:22.621709Z"
+      },
+      {
+        "id": "d424315b-fd44-41e0-b1a4-6de35539428b",
+        "text": "Complete project documentation",
+        "completed": false,
+        "created_at": "2026-02-20T14:00:21.485072Z"
+      },
+      {
+        "id": "c0ab0bf0-4650-470c-9aa4-673aaee2298f",
+        "text": "Buy groceries",
+        "completed": false,
+        "created_at": "2026-02-20T13:58:28.085670Z"
+      }
+    ]
+  },
+  {
+    "test_name": "Delete Task (c887a13f-b1a6-45f3-b464-3fd2a3652e32)",
+    "method": "DELETE",
+    "url": "https://do-list-5.preview.emergentagent.com/api/tasks/c887a13f-b1a6-45f3-b464-3fd2a3652e32",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "timestamp": "2026-02-20T14:02:14.780625",
+    "response_data": {
+      "message": "Task deleted"
+    }
+  },
+  {
+    "test_name": "Delete Nonexistent Task",
+    "method": "DELETE",
+    "url": "https://do-list-5.preview.emergentagent.com/api/tasks/nonexistent-id",
+    "expected_status": 404,
+    "actual_status": 404,
+    "success": true,
+    "timestamp": "2026-02-20T14:02:14.958163",
+    "response_data": {
+      "detail": "Task not found"
+    }
+  },
+  {
+    "test_name": "Get All Tasks",
+    "method": "GET",
+    "url": "https://do-list-5.preview.emergentagent.com/api/tasks",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "timestamp": "2026-02-20T14:02:15.103768",
+    "response_data": [
+      {
+        "id": "24b2ca94-cc81-4e73-b8dd-ba2ee4f2c94f",
+        "text": "Test Task 2",
+        "completed": false,
+        "created_at": "2026-02-20T14:02:13.862395Z"
+      },
+      {
+        "id": "abcdfada-522d-46be-a580-7a57b0943d92",
+        "text": "Review code changes",
+        "completed": true,
+        "created_at": "2026-02-20T14:00:22.621709Z"
+      },
+      {
+        "id": "d424315b-fd44-41e0-b1a4-6de35539428b",
+        "text": "Complete project documentation",
+        "completed": false,
+        "created_at": "2026-02-20T14:00:21.485072Z"
+      },
+      {
+        "id": "c0ab0bf0-4650-470c-9aa4-673aaee2298f",
+        "text": "Buy groceries",
+        "completed": false,
+        "created_at": "2026-02-20T13:58:28.085670Z"
+      }
+    ]
+  },
+  {
+    "test_name": "Delete Task (24b2ca94-cc81-4e73-b8dd-ba2ee4f2c94f)",
+    "method": "DELETE",
+    "url": "https://do-list-5.preview.emergentagent.com/api/tasks/24b2ca94-cc81-4e73-b8dd-ba2ee4f2c94f",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "timestamp": "2026-02-20T14:02:15.252453",
+    "response_data": {
+      "message": "Task deleted"
+    }
+  }
+]
